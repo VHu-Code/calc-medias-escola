@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Médias — Escola Batista Filhos de Sião</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+    background:linear-gradient(135deg,#1e3a8a 0%,#3730a3 100%);
+    min-height:100vh;padding:20px;color:#1f2937
+  }
+  .container{max-width:720px;margin:0 auto}
+  header{text-align:center;color:#fff;margin-bottom:24px;padding:16px 0}
+  header h1{font-size:1.6rem;margin-bottom:6px;font-weight:700}
+  header p{opacity:.9;font-size:.95rem}
+  .card{
+    background:#fff;border-radius:16px;padding:28px;
+    box-shadow:0 10px 40px rgba(0,0,0,.2);margin-bottom:20px
+  }
+  .card h2{font-size:1.1rem;margin-bottom:16px;color:#1e3a8a}
+  .info{
+    background:#eff6ff;border-left:4px solid #2563eb;
+    padding:12px 16px;border-radius:8px;margin-bottom:20px;font-size:.9rem
+  }
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:16px}
+  .unidade{
+    background:#f9fafb;border:2px solid #e5e7eb;border-radius:12px;
+    padding:14px;transition:border-color .2s
+  }
+  .unidade:focus-within{border-color:#2563eb}
+  .unidade h3{
+    font-size:.85rem;color:#4b5563;margin-bottom:10px;
+    font-weight:600;text-transform:uppercase;letter-spacing:.5px
+  }
+  .input-row{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+  .input-row:last-child{margin-bottom:0}
+  .input-row label{font-size:.8rem;color:#6b7280;font-weight:500}
+  input[type=text]{
+    width:100%;padding:10px 12px;border:1.5px solid #d1d5db;border-radius:8px;
+    font-size:1rem;font-family:inherit;background:#fff;transition:all .2s
+  }
+  input[type=text]:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+  input[type=text].erro{border-color:#dc2626;background:#fef2f2}
+  .efetiva{
+    font-size:.75rem;color:#059669;font-weight:600;margin-top:4px;min-height:14px
+  }
+  .resultado{
+    background:linear-gradient(135deg,#059669 0%,#047857 100%);
+    color:#fff;padding:24px;border-radius:12px;text-align:center;margin-top:8px
+  }
+  .resultado.reprovado{background:linear-gradient(135deg,#dc2626 0%,#991b1b 100%)}
+  .resultado .label{font-size:.85rem;opacity:.9;text-transform:uppercase;letter-spacing:1px}
+  .resultado .valor{font-size:3rem;font-weight:700;margin:6px 0;line-height:1}
+  .resultado .status{font-size:1rem;font-weight:600;margin-top:4px}
+  .botoes{display:flex;gap:10px;margin-top:16px}
+  button{
+    flex:1;padding:12px;border:none;border-radius:8px;font-size:.95rem;
+    font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s
+  }
+  .btn-limpar{background:#e5e7eb;color:#374151}
+  .btn-limpar:hover{background:#d1d5db}
+  .obs{
+    font-size:.8rem;color:#6b7280;margin-top:14px;padding-top:14px;
+    border-top:1px solid #e5e7eb;line-height:1.5
+  }
+  footer{text-align:center;color:#fff;opacity:.7;font-size:.8rem;margin-top:20px}
+  @media (max-width:520px){
+    .grid{grid-template-columns:1fr}
+    header h1{font-size:1.3rem}
+    .resultado .valor{font-size:2.4rem}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>📊 Calculadora de Médias</h1>
+    <p>Escola Batista Filhos de Sião</p>
+  </header>
+
+  <div class="card">
+    <h2>Notas por Unidade</h2>
+    <div class="info">
+      <strong>Como funciona:</strong> Digite a nota da unidade e, se houve recuperação, digite o valor da recuperação. O sistema usa automaticamente a <strong>maior das duas</strong> para calcular a média final.
+    </div>
+
+    <div class="grid">
+      <div class="unidade">
+        <h3>1ª Unidade</h3>
+        <div class="input-row">
+          <label>Nota</label>
+          <input type="text" id="n1" inputmode="decimal" placeholder="Ex: 7,5">
+        </div>
+        <div class="input-row">
+          <label>Recuperação <span style="opacity:.6">(opcional)</span></label>
+          <input type="text" id="r1" inputmode="decimal" placeholder="Ex: 8,0">
+        </div>
+        <div class="efetiva" id="e1"></div>
+      </div>
+
+      <div class="unidade">
+        <h3>2ª Unidade</h3>
+        <div class="input-row">
+          <label>Nota</label>
+          <input type="text" id="n2" inputmode="decimal" placeholder="Ex: 8,0">
+        </div>
+        <div class="input-row">
+          <label>Recuperação <span style="opacity:.6">(opcional)</span></label>
+          <input type="text" id="r2" inputmode="decimal" placeholder="Ex: 8,5">
+        </div>
+        <div class="efetiva" id="e2"></div>
+      </div>
+
+      <div class="unidade">
+        <h3>3ª Unidade</h3>
+        <div class="input-row">
+          <label>Nota</label>
+          <input type="text" id="n3" inputmode="decimal" placeholder="Ex: 9,0">
+        </div>
+        <div class="input-row">
+          <label>Recuperação <span style="opacity:.6">(opcional)</span></label>
+          <input type="text" id="r3" inputmode="decimal" placeholder="Ex: 9,5">
+        </div>
+        <div class="efetiva" id="e3"></div>
+      </div>
+
+      <div class="unidade" style="background:linear-gradient(135deg,#dbeafe 0%,#bfdbfe 100%);border-color:#3b82f6">
+        <h3 style="color:#1e3a8a">📐 Cálculo</h3>
+        <p style="font-size:.85rem;color:#1e40af;line-height:1.5">
+          <strong>Média = (U1 + U2 + U3) ÷ 3</strong><br>
+          Cada unidade usa o maior valor entre nota e recuperação.<br>
+          Arredondado para 1 casa decimal.
+        </p>
+      </div>
+    </div>
+
+    <div id="resultado-box" class="resultado" style="display:none">
+      <div class="label">Média Final</div>
+      <div class="valor" id="media-valor">—</div>
+      <div class="status" id="status">—</div>
+    </div>
+
+    <div class="botoes">
+      <button class="btn-limpar" onclick="limpar()">🗑️ Limpar Tudo</button>
+    </div>
+
+    <div class="obs">
+      <strong>Observação:</strong> Esta calculadora usa exatamente a mesma fórmula do sistema da escola.
+      Aceita vírgula ou ponto como separador decimal. Notas devem estar entre 0 e 10.
+    </div>
+  </div>
+
+  <footer>
+    Ferramenta de consulta para professores — Escola Batista Filhos de Sião
+  </footer>
+</div>
+
+<script>
+function parseNota(valor) {
+  if (!valor || !valor.trim()) return null;
+  const v = parseFloat(valor.replace(',', '.'));
+  if (isNaN(v) || v < 0 || v > 10) return 'invalido';
+  return v;
+}
+
+function formatar(n) {
+  return n.toFixed(1).replace('.', ',');
+}
+
+function calcular() {
+  const unidades = [];
+  let temErro = false;
+  let temAlgumaNota = false;
+
+  for (let i = 1; i <= 3; i++) {
+    const inputN = document.getElementById('n' + i);
+    const inputR = document.getElementById('r' + i);
+    const efetivaDiv = document.getElementById('e' + i);
+
+    const nota = parseNota(inputN.value);
+    const recup = parseNota(inputR.value);
+
+    inputN.classList.toggle('erro', nota === 'invalido');
+    inputR.classList.toggle('erro', recup === 'invalido');
+
+    if (nota === 'invalido' || recup === 'invalido') {
+      temErro = true;
+      efetivaDiv.textContent = '⚠️ Valor inválido (use 0 a 10)';
+      efetivaDiv.style.color = '#dc2626';
+      unidades.push(null);
+      continue;
+    }
+
+    if (nota === null && recup === null) {
+      efetivaDiv.textContent = '';
+      unidades.push(null);
+      continue;
+    }
+
+    temAlgumaNota = true;
+    let efetiva;
+    if (nota !== null && recup !== null) {
+      efetiva = Math.max(nota, recup);
+      efetivaDiv.textContent = `✓ Valor usado: ${formatar(efetiva)} (maior entre ${formatar(nota)} e ${formatar(recup)})`;
+    } else if (nota !== null) {
+      efetiva = nota;
+      efetivaDiv.textContent = `✓ Valor usado: ${formatar(efetiva)}`;
+    } else {
+      efetiva = recup;
+      efetivaDiv.textContent = `✓ Valor usado: ${formatar(efetiva)} (só recuperação)`;
+    }
+    efetivaDiv.style.color = '#059669';
+    unidades.push(efetiva);
+  }
+
+  const box = document.getElementById('resultado-box');
+  const valorEl = document.getElementById('media-valor');
+  const statusEl = document.getElementById('status');
+
+  if (!temAlgumaNota || temErro) {
+    box.style.display = 'none';
+    return;
+  }
+
+  // Se não tem as 3 notas, mostra parcial
+  const notasPreenchidas = unidades.filter(u => u !== null);
+  if (notasPreenchidas.length < 3) {
+    box.style.display = 'block';
+    box.classList.remove('reprovado');
+    box.style.background = 'linear-gradient(135deg,#6b7280 0%,#4b5563 100%)';
+    valorEl.textContent = '—';
+    statusEl.textContent = `Faltam ${3 - notasPreenchidas.length} unidade(s) para calcular a média final`;
+    return;
+  }
+
+  // Fórmula igual ao sistema: soma / 3, com teto em 10, arredondado para 1 casa
+  let media = (unidades[0] + unidades[1] + unidades[2]) / 3;
+  media = Math.min(media, 10.0);
+  media = Math.round(media * 10) / 10;
+
+  box.style.display = 'block';
+  box.style.background = '';
+  valorEl.textContent = formatar(media);
+
+  if (media >= 6.0) {
+    box.classList.remove('reprovado');
+    statusEl.textContent = '✓ Aprovado (média ≥ 6,0)';
+  } else {
+    box.classList.add('reprovado');
+    statusEl.textContent = '✗ Não atingiu a média (< 6,0)';
+  }
+}
+
+function limpar() {
+  document.querySelectorAll('input[type=text]').forEach(el => {
+    el.value = '';
+    el.classList.remove('erro');
+  });
+  document.querySelectorAll('.efetiva').forEach(el => el.textContent = '');
+  document.getElementById('resultado-box').style.display = 'none';
+  document.getElementById('n1').focus();
+}
+
+// Calcular automaticamente a cada digitação
+document.querySelectorAll('input[type=text]').forEach(el => {
+  el.addEventListener('input', calcular);
+});
+
+// Aceitar vírgula como decimal e bloquear caracteres não-numéricos
+document.querySelectorAll('input[type=text]').forEach(el => {
+  el.addEventListener('keypress', e => {
+    const char = String.fromCharCode(e.which);
+    if (!/[0-9.,]/.test(char) && e.which > 31) e.preventDefault();
+  });
+});
+
+window.addEventListener('load', () => {
+  document.getElementById('n1').focus();
+});
+</script>
+</body>
+</html>
