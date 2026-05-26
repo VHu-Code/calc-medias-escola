@@ -1,6 +1,8 @@
-# Calculadora de Médias — Escola Batista Filhos de Sião
+# Calculadora de Médias
 
 Ferramenta web simples para professores conferirem médias finais antes de lançar nos diários.
+
+> Este sistema de cálculo é uma **extensão do sistema escolar** desenvolvido sob medida para a instituição.
 
 ## Acesso
 
@@ -8,7 +10,7 @@ Ferramenta web simples para professores conferirem médias finais antes de lanç
 
 ## Como funciona
 
-A calculadora usa exatamente a mesma fórmula do sistema da escola:
+A calculadora usa exatamente a mesma fórmula do sistema escolar:
 
 - Para cada unidade, usa o **maior valor** entre a nota original e a recuperação (se houver)
 - **Média Final = (U1 + U2 + U3) ÷ 3**, arredondada para 1 casa decimal, com teto em 10,0
@@ -21,3 +23,7 @@ A calculadora usa exatamente a mesma fórmula do sistema da escola:
 3. A média é calculada automaticamente
 
 Não precisa de senha — é uma calculadora pura, sem armazenamento de dados.
+
+---
+
+**Desenvolvido por Victor Hugo** &nbsp;|&nbsp; 📞 (74) 99937-8375
