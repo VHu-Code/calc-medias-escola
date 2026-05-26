@@ -26,4 +26,4 @@ Não precisa de senha — é uma calculadora pura, sem armazenamento de dados.
 
 ---
 
-**Desenvolvido por Victor Hugo** &nbsp;|&nbsp; 📞 (74) 99937-8375
+**Desenvolvido por VW.Informática** &nbsp;|&nbsp; 📞 (74) 99937-8375
