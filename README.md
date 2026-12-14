@@ -26,4 +26,4 @@ Não precisa de senha — é uma calculadora pura, sem armazenamento de dados.
 
 ---
 
-**Desenvolvido por VW.Informática** &nbsp;|&nbsp; 📞 (74) 99937-8375
+**Desenvolvido por [Reparo+](https://reparomais.com.br)** &nbsp;|&nbsp; 📞 [(74) 98863-8438](https://wa.me/5574988638438) &nbsp;|&nbsp; [@reparo.mais](https://www.instagram.com/reparo.mais/)
