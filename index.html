@@ -117,6 +117,20 @@
   .obs{font-size:.8rem;color:var(--cinza-500);margin-top:16px;padding-top:14px;border-top:1px solid var(--cinza-200);line-height:1.55}
 
   /* Rodapé Reparo+ */
+  /* Tabela de pontos e médias */
+  .tabela-card{margin-top:22px}
+  .tabela-card h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.15rem;color:var(--azul-800);margin-bottom:4px}
+  .tabela-card .sub{font-size:.85rem;color:var(--cinza-500);margin-bottom:14px;line-height:1.5}
+  .tabelas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  table.pontos{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+  table.pontos th{background:var(--azul-50);color:var(--azul-800);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.03em;padding:8px 6px;border-bottom:2px solid var(--azul-100);text-align:center}
+  table.pontos td{padding:5px 6px;text-align:center;border-bottom:1px solid var(--cinza-200)}
+  table.pontos td:first-child{font-weight:700;color:var(--cinza-700)}
+  table.pontos td.exata{color:var(--cinza-500)}
+  table.pontos td.final{font-weight:700;color:var(--vermelho-escuro)}
+  table.pontos tr.ok td.final{color:var(--verde-escuro)}
+  table.pontos tr.atual td{background:#fef9c3}
+  @media (max-width:560px){.tabelas{grid-template-columns:1fr}}
   footer{text-align:center;color:#fff;margin-top:22px;font-size:.82rem}
   .assina{opacity:.9}
   .assina a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
@@ -237,6 +251,13 @@
     </div>
   </main>
 
+  <section class="card tabela-card" aria-labelledby="titulo-tabela">
+    <h2 id="titulo-tabela">Tabela de pontos e médias</h2>
+    <p class="sub">Total de pontos das três unidades (já com a recuperação, quando for maior) e a média final que vai para o diário.
+      Verde: aprovado (6,0 ou mais). A linha do aluno calculado acima fica marcada em amarelo.</p>
+    <div class="tabelas" id="tabelas"></div>
+  </section>
+
   <footer>
     <div class="assina">Desenvolvido por <a href="https://reparomais.com.br" target="_blank" rel="noopener">Reparo+</a></div>
     <div class="contatos">
@@ -330,10 +351,12 @@ function calcular() {
     valorEl.textContent = '—';
     barra.style.width = '0';
     statusEl.textContent = `Faltam ${3 - notasPreenchidas.length} unidade(s) para calcular a média final`;
+    marcarNaTabela(null);
     return;
   }
 
   // Fórmula igual ao sistema: soma / 3, com teto em 10, arredondado para 1 casa
+  marcarNaTabela(unidades[0] + unidades[1] + unidades[2]);
   let media = (unidades[0] + unidades[1] + unidades[2]) / 3;
   media = Math.min(media, 10.0);
   media = Math.round(media * 10) / 10;
@@ -352,6 +375,40 @@ function calcular() {
   }
 }
 
+// Tabela de pontos e médias: mesma conta da calculadora e do sistema (soma ÷ 3, uma casa)
+function montarTabela() {
+  const linhas = [];
+  for (let t = 10; t <= 300; t += 5) linhas.push(t / 10);
+  const metade = Math.ceil(linhas.length / 2);
+  const caixa = document.getElementById('tabelas');
+  caixa.innerHTML = '';
+  [linhas.slice(0, metade), linhas.slice(metade)].forEach(parte => {
+    const tb = document.createElement('table');
+    tb.className = 'pontos';
+    tb.innerHTML = '<thead><tr><th>Total de pontos</th><th>Divisão por 3</th><th>Média final</th></tr></thead>';
+    const corpo = document.createElement('tbody');
+    parte.forEach(total => {
+      const exata = total / 3;
+      const final = Math.round(Math.min(exata, 10) * 10) / 10;
+      const exataTxt = (Math.floor(exata * 100 + 1e-9) / 100).toFixed(2).replace(/0$/, '').replace(/\.0$/, '.0').replace('.', ',');
+      const tr = document.createElement('tr');
+      tr.dataset.total = total.toFixed(1);
+      if (final >= 6) tr.className = 'ok';
+      tr.innerHTML = `<td>${formatar(total)}</td><td class="exata">${exataTxt}</td><td class="final">${formatar(final)}</td>`;
+      corpo.appendChild(tr);
+    });
+    tb.appendChild(corpo);
+    caixa.appendChild(tb);
+  });
+}
+
+function marcarNaTabela(total) {
+  document.querySelectorAll('table.pontos tr.atual').forEach(tr => tr.classList.remove('atual'));
+  if (total == null) return;
+  const tr = document.querySelector(`table.pontos tr[data-total="${total.toFixed(1)}"]`);
+  if (tr) tr.classList.add('atual');
+}
+
 function limpar() {
   document.querySelectorAll('input[type=text]').forEach(el => {
     el.value = '';
@@ -359,6 +416,7 @@ function limpar() {
   });
   document.querySelectorAll('.efetiva').forEach(el => { el.textContent = ''; el.classList.remove('aviso'); });
   document.getElementById('resultado-box').style.display = 'none';
+  marcarNaTabela(null);
   document.getElementById('n1').focus();
 }
 
@@ -378,6 +436,7 @@ document.querySelectorAll('input[type=text]').forEach(el => {
 window.addEventListener('load', () => {
   document.getElementById('n1').focus();
 });
+montarTabela();
 </script>
 </body>
 </html>
