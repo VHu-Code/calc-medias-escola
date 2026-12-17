@@ -212,7 +212,7 @@
   </nav>
 
   <header class="titulo">
-    <span class="tag">Média final · 3 unidades</span>
+    <span class="tag">Média final · 3 trimestres</span>
     <h1>Calculadora de <em>Médias</em></h1>
     <p>Confira a média final do aluno antes de lançar no diário.</p>
     <img class="enfeite" src="assets/material-escolar.webp" alt="" width="374" height="420" aria-hidden="true">
@@ -221,12 +221,12 @@
   <main class="card">
     <div class="como">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-      <div>Digite a nota de cada unidade. Se o aluno fez recuperação, digite também. A calculadora usa sempre a <strong>maior das duas</strong>.</div>
+      <div>Digite a nota de cada trimestre. Se o aluno fez recuperação, digite também. A calculadora usa sempre a <strong>maior das duas</strong>.</div>
     </div>
 
     <div class="grid">
       <div class="unidade">
-        <div class="unidade-topo"><h3>1ª Unidade</h3><span class="num">U1</span></div>
+        <div class="unidade-topo"><h3>1º Trimestre</h3><span class="num">T1</span></div>
         <div class="campos">
           <div class="input-row">
             <label for="n1">Nota</label>
@@ -241,7 +241,7 @@
       </div>
 
       <div class="unidade">
-        <div class="unidade-topo"><h3>2ª Unidade</h3><span class="num">U2</span></div>
+        <div class="unidade-topo"><h3>2º Trimestre</h3><span class="num">T2</span></div>
         <div class="campos">
           <div class="input-row">
             <label for="n2">Nota</label>
@@ -256,7 +256,7 @@
       </div>
 
       <div class="unidade">
-        <div class="unidade-topo"><h3>3ª Unidade</h3><span class="num">U3</span></div>
+        <div class="unidade-topo"><h3>3º Trimestre</h3><span class="num">T3</span></div>
         <div class="campos">
           <div class="input-row">
             <label for="n3">Nota</label>
@@ -281,7 +281,7 @@
     <div class="rodape-card">
       <div class="formula">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l4 4m0-4l-4 4"/></svg>
-        <div><strong>Média = (U1 + U2 + U3) ÷ 3</strong><br>Arredondada para 1 casa decimal. Aprovado com 6,0 ou mais. De 5,0 a 5,9: média do município, com recuperação.</div>
+        <div><strong>Média = (T1 + T2 + T3) ÷ 3</strong><br>Arredondada para 1 casa decimal. Aprovado com 6,0 ou mais. De 5,0 a 5,9: média do município, com recuperação.</div>
       </div>
       <button class="btn-limpar" onclick="limpar()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
@@ -298,7 +298,7 @@
   <section class="card tabela-card" aria-labelledby="titulo-tabela">
     <span class="tag">Referência</span>
     <h2 id="titulo-tabela">Tabela de pontos e médias</h2>
-    <p class="sub">Total de pontos das três unidades (já com a recuperação, quando for maior) e a média final que vai para o diário.
+    <p class="sub">Total de pontos dos três trimestres (já com a recuperação, quando for maior) e a média final que vai para o diário.
       <b class="v">Verde</b>: aprovado (6,0 ou mais). <b class="a">Amarelo</b>: chegou à média 5,0 do município, mas precisa de recuperação. A linha do aluno calculado acima fica <b class="m">destacada</b>.</p>
     <div class="tabelas" id="tabelas"></div>
   </section>
@@ -405,7 +405,7 @@ function calcular() {
     box.classList.add('parcial');
     valorEl.textContent = '—';
     barra.style.width = '0';
-    statusEl.textContent = `Faltam ${3 - notasPreenchidas.length} unidade(s) para calcular a média final`;
+    statusEl.textContent = `Faltam ${3 - notasPreenchidas.length} trimestre(s) para calcular a média final`;
     marcarNaTabela(null);
     return;
   }

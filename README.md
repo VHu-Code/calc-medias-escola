@@ -12,14 +12,14 @@ Ferramenta web simples para professores conferirem médias finais antes de lanç
 
 A calculadora usa exatamente a mesma fórmula do sistema escolar:
 
-- Para cada unidade, usa o **maior valor** entre a nota original e a recuperação (se houver)
-- **Média Final = (U1 + U2 + U3) ÷ 3**, arredondada para 1 casa decimal, com teto em 10,0
+- Para cada trimestre, usa o **maior valor** entre a nota original e a recuperação (se houver)
+- **Média Final = (T1 + T2 + T3) ÷ 3**, arredondada para 1 casa decimal, com teto em 10,0
 - Resultado ≥ 6,0 = Aprovado
 
 ## Uso
 
 1. Acesse o link acima no celular ou computador
-2. Digite a nota de cada unidade (e a recuperação, se houver)
+2. Digite a nota de cada trimestre (e a recuperação, se houver)
 3. A média é calculada automaticamente
 
 Não precisa de senha — é uma calculadora pura, sem armazenamento de dados.
