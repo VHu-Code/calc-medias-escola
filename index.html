@@ -14,6 +14,7 @@
     --fg:#ededef; --muted:#a2a5ac; --fraco:#6b6e75; --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
     --accent:#c9cdd3; --accent-hi:#eceef1; --on-accent:#0b0b0c;
     --ok:#7fd1a8; --ok-fundo:rgba(127,209,168,.10); --ok-borda:rgba(127,209,168,.35);
+    --meio:#e9c46a; --meio-fundo:rgba(233,196,106,.10); --meio-borda:rgba(233,196,106,.38);
     --ruim:#f28b82; --ruim-fundo:rgba(242,139,130,.10); --ruim-borda:rgba(242,139,130,.35);
     --display:"Poppins",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
     --ease:cubic-bezier(.2,0,0,1);
@@ -91,6 +92,10 @@
   .resultado.reprovado{background:var(--ruim-fundo);border-color:var(--ruim-borda)}
   .resultado.reprovado .valor{color:var(--ruim)}
   .resultado.reprovado .barra i{background:var(--ruim)}
+.resultado.recuperacao{background:var(--meio-fundo);border-color:var(--meio-borda)}
+  .resultado.recuperacao .valor{color:var(--meio)}
+  .resultado.recuperacao .barra i{background:var(--meio)}
+  .barra b.m5{left:50%;opacity:.35}
   .resultado.parcial{background:var(--surface-2);border-color:var(--line)}
   .resultado.parcial .valor{color:var(--fraco)}
   .resultado.parcial .status{color:var(--muted);font-weight:500;font-size:.98rem}
@@ -122,7 +127,7 @@
   .tabela-card h2{font:600 1.2rem/1.2 var(--display);letter-spacing:-.01em;margin-bottom:6px}
   .tabela-card .sub{font-size:.85rem;color:var(--muted);margin-bottom:16px;line-height:1.5}
   .tabela-card .sub b{font-weight:600}
-  .tabela-card .sub .v{color:var(--ok)} .tabela-card .sub .m{color:var(--accent-hi);background:rgba(201,205,211,.16);padding:0 5px;border-radius:4px}
+  .tabela-card .sub .v{color:var(--ok)} .tabela-card .sub .a{color:var(--meio)} .tabela-card .sub .m{color:var(--accent-hi);background:rgba(201,205,211,.16);padding:0 5px;border-radius:4px}
   .tabelas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   table.pontos{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
   table.pontos th{font:500 10.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:9px 6px;border-bottom:1px solid var(--line-2);text-align:center}
@@ -131,6 +136,7 @@
   table.pontos td.exata{color:var(--fraco);font-family:var(--mono);font-size:.84rem}
   table.pontos td.final{font-weight:600;color:var(--ruim)}
   table.pontos tr.ok td.final{color:var(--ok)}
+  table.pontos tr.rec td.final{color:var(--meio)}
   table.pontos tr.atual td{background:rgba(201,205,211,.16)}
   table.pontos tr.atual td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   @media (max-width:560px){.tabelas{grid-template-columns:1fr}}
@@ -240,13 +246,13 @@
       <div class="valor" id="media-valor">—</div>
       <div class="label tag">Média final</div>
       <div class="status" id="status">—</div>
-      <div class="barra" title="A linha marca a média 6,0"><i id="barra"></i><b></b></div>
+      <div class="barra" title="As linhas marcam a média 5,0 do município e a média 6,0"><i id="barra"></i><b class="m5"></b><b></b></div>
     </div>
 
     <div class="rodape-card">
       <div class="formula">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l4 4m0-4l-4 4"/></svg>
-        <div><strong>Média = (U1 + U2 + U3) ÷ 3</strong><br>Arredondada para 1 casa decimal. Aprovado com 6,0 ou mais.</div>
+        <div><strong>Média = (U1 + U2 + U3) ÷ 3</strong><br>Arredondada para 1 casa decimal. Aprovado com 6,0 ou mais. De 5,0 a 5,9: média do município, com recuperação.</div>
       </div>
       <button class="btn-limpar" onclick="limpar()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
@@ -264,7 +270,7 @@
     <span class="tag">Referência</span>
     <h2 id="titulo-tabela">Tabela de pontos e médias</h2>
     <p class="sub">Total de pontos das três unidades (já com a recuperação, quando for maior) e a média final que vai para o diário.
-      <b class="v">Verde</b>: aprovado (6,0 ou mais). A linha do aluno calculado acima fica <b class="m">destacada</b>.</p>
+      <b class="v">Verde</b>: aprovado (6,0 ou mais). <b class="a">Amarelo</b>: chegou à média 5,0 do município, mas precisa de recuperação. A linha do aluno calculado acima fica <b class="m">destacada</b>.</p>
     <div class="tabelas" id="tabelas"></div>
   </section>
 
@@ -357,7 +363,7 @@ function calcular() {
   const notasPreenchidas = unidades.filter(u => u !== null);
   if (notasPreenchidas.length < 3) {
     box.style.display = 'grid';
-    box.classList.remove('reprovado');
+    box.classList.remove('reprovado','recuperacao');
     box.classList.add('parcial');
     valorEl.textContent = '—';
     barra.style.width = '0';
@@ -377,12 +383,15 @@ function calcular() {
   valorEl.textContent = formatar(media);
   barra.style.width = (media * 10) + '%';
 
+  box.classList.remove('reprovado', 'recuperacao');
   if (media >= 6.0) {
-    box.classList.remove('reprovado');
-    statusEl.textContent = '✓ Aprovado (média ≥ 6,0)';
+    statusEl.textContent = '✓ Aprovado (média 6,0 ou mais)';
+  } else if (media >= 5.0) {
+    box.classList.add('recuperacao');
+    statusEl.textContent = '⚠ Atingiu a média 5,0 do município, mas ficou abaixo de 6,0: precisa fazer recuperação';
   } else {
     box.classList.add('reprovado');
-    statusEl.textContent = '✗ Não atingiu a média (< 6,0)';
+    statusEl.textContent = '✗ Não atingiu a média (abaixo de 5,0)';
   }
 }
 
@@ -405,6 +414,7 @@ function montarTabela() {
       const tr = document.createElement('tr');
       tr.dataset.total = total.toFixed(1);
       if (final >= 6) tr.className = 'ok';
+      else if (final >= 5) tr.className = 'rec';
       tr.innerHTML = `<td>${formatar(total)}</td><td class="exata">${exataTxt}</td><td class="final">${formatar(final)}</td>`;
       corpo.appendChild(tr);
     });
